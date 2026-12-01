@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HOLO VAULT — Sealed Pokémon TCG for Collectors</title>
+<meta name="description" content="Shop factory-sealed Pokémon TCG: Elite Trainer Boxes, Booster Bundles, collector tins and Japanese booster boxes.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#fff7e6; --ink:#16122e; --mute:#5d587a;
+  --yellow:#ffcc00; --red:#ff3b3b; --blue:#2f6bff; --purple:#8a4dff; --green:#19c37d; --pink:#ff5fb8; --orange:#ff7a1a;
+  --b:2.5px solid var(--ink); --sh:5px 5px 0 var(--ink); --sh-sm:3px 3px 0 var(--ink);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:Inter,system-ui,sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+button{font-family:inherit;cursor:pointer;border:0;color:inherit}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1260px;margin:0 auto;padding:0 20px}
+.disp{font-family:"Archivo Black",Inter,sans-serif;font-weight:400;letter-spacing:-.5px;text-transform:uppercase}
+
+.ann{background:var(--ink);color:#fff;overflow:hidden;height:38px;display:flex;align-items:center;font-weight:800;font-size:13px;letter-spacing:.8px}
+.ann .t{display:flex;gap:40px;white-space:nowrap;animation:mq 40s linear infinite;width:max-content}
+.ann .t span:nth-child(odd){color:var(--yellow)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+header{position:sticky;top:0;z-index:50;background:var(--cream);border-bottom:var(--b)}
+.nav{display:flex;align-items:center;gap:26px;height:74px}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Archivo Black";font-size:24px;letter-spacing:-.5px}
+.logo .mk{width:40px;height:40px;border-radius:12px;background:var(--yellow);border:var(--b);box-shadow:var(--sh-sm);display:grid;place-items:center;font-size:22px;transform:rotate(-6deg)}
+.menu{display:flex;gap:22px;font-weight:700;font-size:15px}
+.menu a{position:relative}
+.menu a::after{content:"";position:absolute;left:0;right:100%;bottom:-4px;height:3px;background:var(--red);transition:.25s}
+.menu a:hover::after{right:0}
+.cartBtn{margin-left:auto;display:flex;align-items:center;gap:10px;height:48px;padding:0 18px;border-radius:14px;background:var(--yellow);border:var(--b);box-shadow:var(--sh-sm);font-weight:900;transition:.15s}
+.cartBtn:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
+.cartBtn .n{background:var(--ink);color:#fff;border-radius:99px;min-width:24px;height:24px;display:grid;place-items:center;font-size:13px;padding:0 7px}
+.cartBtn.bump{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.15) rotate(-5deg)}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 28px;border-radius:14px;border:var(--b);box-shadow:var(--sh);font-weight:900;font-size:16px;letter-spacing:.3px;transition:transform .12s, box-shadow .12s;text-transform:uppercase}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn.red{background:var(--red);color:#fff}.btn.yellow{background:var(--yellow)}.btn.white{background:#fff;color:var(--ink)}.btn.ink{background:var(--ink);color:#fff}
+.btn.sm{height:44px;padding:0 16px;font-size:13px;box-shadow:var(--sh-sm)}
+.btn.full{width:100%}
+
+.hero{position:relative;overflow:hidden;border-bottom:var(--b);background:radial-gradient(circle at 85% 30%,#ffd84d 0 18%,transparent 18.2%),radial-gradient(circle at 8% 92%,#ff9ccf 0 12%,transparent 12.2%),var(--cream)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;padding-top:56px;padding-bottom:70px}
+.pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:var(--b);border-radius:99px;padding:7px 14px;font-weight:800;font-size:13px;box-shadow:var(--sh-sm)}
+.pill i{width:9px;height:9px;border-radius:50%;background:var(--green);animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.25}}
+h1{font-family:"Archivo Black";font-weight:400;font-size:clamp(46px,7.2vw,104px);line-height:.92;letter-spacing:-2px;margin:22px 0;text-transform:uppercase}
+h1 .hl{background:var(--red);color:#fff;padding:0 .14em;border:var(--b);display:inline-block;transform:rotate(-2deg);box-shadow:var(--sh);margin:.08em 0}
+h1 .st{-webkit-text-stroke:2.5px var(--ink);color:var(--yellow)}
+.hero p.lead{font-size:19px;line-height:1.55;color:var(--mute);max-width:520px;font-weight:500}
+.hero .ctas{display:flex;gap:16px;margin-top:30px;flex-wrap:wrap}
+.trustMini{display:flex;gap:22px;margin-top:30px;flex-wrap:wrap;font-weight:700;font-size:14px}
+
+.feat{position:relative;justify-self:center;width:min(470px,100%)}
+.featCard{position:relative;background:#fff;border:var(--b);border-radius:28px;box-shadow:10px 10px 0 var(--ink);padding:18px;transform:rotate(2deg);transition:transform .3s}
+.featCard:hover{transform:rotate(0) scale(1.01)}
+.featCard .img{border-radius:18px;background:linear-gradient(135deg,#ffe8e8,#fff3c4);aspect-ratio:1.05;display:grid;place-items:center;overflow:hidden;border:2px solid var(--ink)}
+.featCard .img img{width:86%;height:86%;object-fit:contain;filter:drop-shadow(0 18px 20px rgba(0,0,0,.25));animation:bob 5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-12px) rotate(-1.5deg)}}
+.featCard .meta{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;padding:16px 4px 4px}
+.featCard h3{font-size:19px;font-weight:900;line-height:1.2}
+.featCard .set{font-size:13px;color:var(--mute);font-weight:600;margin-top:4px}
+.bigPrice{font-family:"Archivo Black";font-size:34px;line-height:1}
+.sticker{position:absolute;z-index:3;font-weight:900;text-transform:uppercase;display:grid;place-items:center;text-align:center}
+.sticker.burst{top:-26px;left:-26px;width:110px;height:110px;background:var(--yellow);font-size:15px;line-height:1.05;clip-path:polygon(50% 0,61% 13%,77% 5%,80% 22%,97% 24%,90% 40%,100% 52%,88% 63%,95% 79%,78% 81%,74% 98%,59% 89%,48% 100%,38% 88%,22% 96%,19% 79%,2% 76%,10% 60%,0 47%,11% 36%,5% 19%,22% 18%,27% 2%,41% 11%);transform:rotate(-12deg);animation:wob 3s ease-in-out infinite}
+@keyframes wob{50%{transform:rotate(-4deg) scale(1.06)}}
+.sticker.tag{top:40px;right:-18px;background:var(--blue);color:#fff;padding:8px 14px;border-radius:10px;font-size:13px;transform:rotate(6deg);border:var(--b);box-shadow:var(--sh-sm)}
+
+.trust{background:var(--yellow);border-bottom:var(--b)}
+.trust .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.trust .wrap>div{display:flex;gap:12px;align-items:center;padding:22px 14px;font-weight:800;font-size:15px;border-left:2px dashed rgba(22,18,46,.35)}
+.trust .wrap>div:first-child{border-left:0}
+.trust b{font-size:26px}
+.trust small{display:block;font-weight:600;font-size:12.5px;opacity:.75}
+
+section.wrap{padding-top:84px;padding-bottom:20px}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:30px}
+h2{font-family:"Archivo Black";font-weight:400;font-size:clamp(34px,4.6vw,60px);line-height:.95;letter-spacing:-1px;text-transform:uppercase}
+.u{background:linear-gradient(transparent 62%,var(--yellow) 62%)}
+.sub{font-size:17px;color:var(--mute);margin-top:10px;font-weight:500}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{height:42px;padding:0 16px;border-radius:99px;border:var(--b);background:#fff;font-weight:800;font-size:14px;transition:.15s}
+.chip:hover{background:#fff3c4}
+.chip.on{background:var(--ink);color:#fff}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:28px}
+.card{--rx:0deg;--ry:0deg;--mx:50%;--my:50%;--o:0;position:relative;background:#fff;border:var(--b);border-radius:22px;box-shadow:var(--sh);display:flex;flex-direction:column;transition:transform .15s ease-out, box-shadow .2s, opacity .6s;transform:perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry));cursor:pointer}
+.card:hover{box-shadow:9px 9px 0 var(--c,var(--ink))}
+.card.hide{display:none}
+.card .art{position:relative;margin:12px 12px 0;border-radius:14px;border:2px solid var(--ink);aspect-ratio:1;overflow:hidden;background:color-mix(in srgb,var(--c) 22%,#fff)}
+.card .art::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,color-mix(in srgb,var(--c) 35%,#fff) 0 2px,transparent 2.5px) 0 0/18px 18px}
+.card .art img{position:absolute;inset:9%;width:82%;height:82%;object-fit:contain;filter:drop-shadow(0 14px 16px rgba(0,0,0,.25));transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.card:hover .art img{transform:scale(1.08) rotate(-2deg)}
+.card .foil{position:absolute;inset:0;pointer-events:none;opacity:var(--o);mix-blend-mode:color-dodge;transition:opacity .25s;background:linear-gradient(115deg,transparent 20%,rgba(255,0,170,.55) 36%,rgba(0,255,240,.5) 46%,rgba(255,240,0,.5) 56%,rgba(140,80,255,.55) 64%,transparent 80%);background-size:300% 300%;background-position:var(--mx) var(--my)}
+.badge{position:absolute;top:22px;left:22px;z-index:2;background:var(--c,var(--yellow));color:#fff;border:2px solid var(--ink);border-radius:8px;padding:4px 9px;font-size:11.5px;font-weight:900;text-transform:uppercase;letter-spacing:.5px;box-shadow:2px 2px 0 var(--ink)}
+.card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card .set{font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.4px}
+.card h3{font-size:18px;font-weight:900;line-height:1.2}
+.card .short{font-size:14px;color:var(--mute);line-height:1.45}
+.card .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:12px}
+.price{font-family:"Archivo Black";font-size:26px}
+.quick{height:46px;padding:0 16px;border-radius:12px;background:var(--ink);color:#fff;border:var(--b);font-weight:900;font-size:14px;text-transform:uppercase;transition:.15s;box-shadow:3px 3px 0 var(--c,var(--yellow))}
+.quick:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--c,var(--yellow))}
+.done-btn{background:var(--green)!important;color:#fff!important}
+
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.cat{position:relative;border:var(--b);border-radius:22px;box-shadow:var(--sh);padding:22px;min-height:250px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;transition:.15s;cursor:pointer}
+.cat:hover{transform:translate(-3px,-3px) rotate(-1deg);box-shadow:9px 9px 0 var(--ink)}
+.cat h3{font-family:"Archivo Black";font-weight:400;font-size:24px;line-height:1;text-transform:uppercase;position:relative;z-index:2}
+.cat span{font-weight:800;font-size:14px;position:relative;z-index:2}
+.cat img{position:absolute;right:-14px;bottom:-18px;width:54%;transform:rotate(-10deg);filter:drop-shadow(0 10px 12px rgba(0,0,0,.3));transition:.3s}
+.cat:hover img{transform:rotate(-4deg) scale(1.06)}
+
+.spot{display:grid;grid-template-columns:1fr 1.1fr;border:var(--b);border-radius:30px;box-shadow:10px 10px 0 var(--ink);overflow:hidden;background:var(--ink);color:#fff}
+.spot .l{position:relative;background:radial-gradient(circle at 50% 50%,#ff9a3d,#ff3b3b 55%,#8a0f2a);display:grid;place-items:center;padding:40px;min-height:460px;overflow:hidden}
+.spot .l::before{content:"";position:absolute;inset:-50%;background:repeating-conic-gradient(rgba(255,255,255,.12) 0 8deg,transparent 8deg 22deg);animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spot .l img{position:relative;width:78%;filter:drop-shadow(0 30px 30px rgba(0,0,0,.45));animation:bob 5s ease-in-out infinite}
+.spot .r{padding:50px;display:flex;flex-direction:column;justify-content:center;gap:18px}
+.spot .kicker{color:var(--yellow);font-weight:900;letter-spacing:2px;font-size:13px;text-transform:uppercase}
+.spot h2{color:#fff}
+.spot p{color:#cfcbe6;font-size:17px;line-height:1.6}
+.spot ul{list-style:none;display:grid;gap:8px}
+.spot li::before{content:"★ ";color:var(--yellow)}
+
+.rip{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;background:var(--purple);color:#fff;border:var(--b);border-radius:30px;box-shadow:10px 10px 0 var(--ink);padding:50px;overflow:hidden;position:relative}
+.rip::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(255,255,255,.18) 0 2px,transparent 2.5px) 0 0/22px 22px}
+.rip > *{position:relative}
+.rip h2{color:#fff}.rip .sub{color:#e5dcff}
+.stage{height:430px;display:grid;place-items:center;perspective:1200px;position:relative}
+.pack{width:230px;height:350px;position:relative;cursor:pointer;transition:transform .25s}
+.pack:hover{transform:rotate(-4deg) scale(1.04)}
+.pack .h{position:absolute;left:0;right:0;border:var(--b);background:linear-gradient(160deg,var(--yellow),var(--orange) 45%,var(--red));transition:transform .9s cubic-bezier(.3,1.4,.4,1),opacity .8s;overflow:hidden}
+.pack .h::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.6) 48%,transparent 66%);background-size:250% 250%;animation:sweep 2.8s ease-in-out infinite}
+@keyframes sweep{0%,100%{background-position:100% 0}50%{background-position:0 100%}}
+.pack .top{top:0;height:20%;border-radius:14px 14px 0 0;border-bottom:2px dashed var(--ink)}
+.pack .bot{top:20%;bottom:0;border-radius:0 0 14px 14px;border-top:0;box-shadow:8px 8px 0 var(--ink)}
+.pack .lbl{position:absolute;inset:20% 0 0;display:grid;place-content:center;text-align:center;font-family:"Archivo Black";font-size:34px;line-height:.95;color:#fff;-webkit-text-stroke:1.5px var(--ink);z-index:2;text-transform:uppercase;transition:transform .9s,opacity .6s}
+.pack .lbl small{display:block;font-family:Inter;font-weight:900;font-size:13px;-webkit-text-stroke:0;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:8px;padding:5px 10px;margin-top:14px}
+.pack.torn .top{transform:translate(-30px,-150px) rotate(-28deg);opacity:0}
+.pack.torn .bot,.pack.torn .lbl{transform:translateY(200px) rotate(8deg);opacity:0}
+.pull{position:absolute;width:270px;background:#fff;color:var(--ink);border:var(--b);border-radius:20px;box-shadow:8px 8px 0 var(--ink);padding:12px;transform:rotateY(180deg) scale(.3);opacity:0;transition:transform 1s cubic-bezier(.2,1.3,.3,1) .3s,opacity .3s .3s;pointer-events:none;overflow:hidden;cursor:pointer}
+.pull.show{transform:none;opacity:1;pointer-events:auto}
+.pull .im{border-radius:12px;border:2px solid var(--ink);aspect-ratio:1;display:grid;place-items:center;position:relative;overflow:hidden}
+.pull .im img{width:84%;height:84%;object-fit:contain}
+.pull .im::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 25%,rgba(255,79,216,.5) 40%,rgba(63,208,255,.5) 50%,rgba(255,210,63,.5) 60%,transparent 75%);background-size:250% 250%;mix-blend-mode:color-dodge;animation:sweep 2.4s ease-in-out infinite}
+.pull h4{font-size:16px;font-weight:900;margin:10px 2px 8px;line-height:1.2}
+.pull .row{display:flex;justify-content:space-between;align-items:center}
+.dot{position:absolute;width:12px;height:12px;border:2px solid var(--ink);border-radius:3px;pointer-events:none;left:50%;top:50%}
+
+.two{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:start}
+details{background:#fff;border:var(--b);border-radius:16px;box-shadow:var(--sh-sm);margin-bottom:14px;overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:18px 20px;font-weight:900;font-size:16px;display:flex;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;line-height:1;transition:.2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 20px 18px;color:var(--mute);line-height:1.6}
+.news{background:var(--pink);border:var(--b);border-radius:26px;box-shadow:10px 10px 0 var(--ink);padding:34px;position:sticky;top:100px}
+.news h3{font-family:"Archivo Black";font-weight:400;font-size:32px;line-height:1;text-transform:uppercase}
+.news p{margin:12px 0 20px;font-weight:600;line-height:1.5}
+.news form{display:flex;gap:10px;flex-wrap:wrap}
+.news input{flex:1;min-width:180px;height:56px;border:var(--b);border-radius:14px;padding:0 16px;font:600 16px Inter;outline:none}
+.news .msg{font-weight:800;margin-top:12px;min-height:20px}
+
+footer{margin-top:90px;background:var(--ink);color:#cfcbe6;padding:50px 0 40px;font-size:14px;line-height:1.7;border-top:var(--b)}
+footer .logo{color:#fff;margin-bottom:12px}
+footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+footer h4{color:#fff;font-weight:900;margin-bottom:8px;text-transform:uppercase;font-size:13px;letter-spacing:1px}
+footer a{display:block}
+footer a:hover{color:var(--yellow)}
+.legal{border-top:1px solid rgba(255,255,255,.15);margin-top:30px;padding-top:20px;font-size:12px;opacity:.75}
+
+.view{display:none}.view.on{display:block}
+.crumb{padding:26px 0 0;font-weight:700;font-size:14px;color:var(--mute)}
+.crumb a{text-decoration:underline}
+.pd{display:grid;grid-template-columns:1.05fr 1fr;gap:50px;padding:26px 0 30px;align-items:start}
+.gal .main{position:relative;background:#fff;border:var(--b);border-radius:26px;box-shadow:10px 10px 0 var(--c,var(--ink));aspect-ratio:1;display:grid;place-items:center;overflow:hidden}
+.gal .main img{width:90%;height:90%;object-fit:contain}
+.thumbs{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+.thumbs button{width:78px;height:78px;border-radius:14px;border:var(--b);background:#fff;padding:4px;opacity:.55;transition:.15s}
+.thumbs button.on{opacity:1;box-shadow:var(--sh-sm)}
+.thumbs img{width:100%;height:100%;object-fit:contain}
+.info .badge{position:static;display:inline-block}
+.info h1{font-size:clamp(32px,3.6vw,50px);margin:14px 0 8px;line-height:1;letter-spacing:-1px}
+.info .set{font-weight:700;color:var(--mute)}
+.info .pp{display:flex;align-items:center;gap:14px;margin:22px 0}
+.info .pp .bigPrice{font-size:46px}
+.stock{display:inline-flex;align-items:center;gap:7px;font-weight:800;font-size:14px;color:#0c8a55}
+.stock i{width:9px;height:9px;border-radius:50%;background:var(--green)}
+.info p.d{font-size:17px;line-height:1.65;color:#38345a}
+.box{background:#fff;border:var(--b);border-radius:18px;padding:18px 20px;margin:22px 0}
+.box h4{font-weight:900;text-transform:uppercase;font-size:13px;letter-spacing:1px;margin-bottom:10px}
+.box ul{list-style:none;display:grid;gap:8px}
+.box li{display:flex;gap:10px;font-weight:600}
+.box li::before{content:"✔";color:var(--c,var(--green));font-weight:900}
+.buy{display:grid;grid-template-columns:auto 1fr;gap:14px;margin-top:10px}
+.buy .btn.full{grid-column:1/-1}
+.qty{display:flex;align-items:center;border:var(--b);border-radius:14px;background:#fff;overflow:hidden;height:56px}
+.qty button{width:46px;height:100%;font-size:20px;font-weight:900}
+.qty button:hover{background:#fff3c4}
+.qty span{min-width:34px;text-align:center;font-weight:900;font-size:18px}
+.perks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.perks div{background:#fff;border:2px solid var(--ink);border-radius:12px;padding:12px;font-size:13px;font-weight:700;text-align:center}
+.perks b{display:block;font-size:20px}
+.sticky{position:fixed;bottom:0;left:0;right:0;z-index:40;background:#fff;border-top:var(--b);padding:12px 16px;display:none;gap:12px;align-items:center;transform:translateY(110%);transition:transform .3s}
+.sticky.on{transform:none}
+
+.scrim{position:fixed;inset:0;background:rgba(22,18,46,.55);z-index:80;opacity:0;pointer-events:none;transition:.25s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(450px,100vw);background:var(--cream);border-left:var(--b);z-index:90;transform:translateX(105%);transition:transform .4s cubic-bezier(.2,.9,.2,1);display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-bottom:var(--b);background:var(--yellow)}
+.dh h3{font-family:"Archivo Black";font-weight:400;font-size:22px;text-transform:uppercase}
+.x{width:42px;height:42px;border-radius:12px;border:var(--b);background:#fff;font-size:18px;font-weight:900}
+.ship{padding:14px 22px;border-bottom:2px dashed rgba(22,18,46,.3);font-weight:700;font-size:14px}
+.bar{height:12px;border:2px solid var(--ink);border-radius:99px;background:#fff;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:repeating-linear-gradient(45deg,var(--green) 0 8px,#14a86a 8px 16px);transition:width .4s}
+.items{flex:1;overflow:auto;padding:8px 22px}
+.ci{display:grid;grid-template-columns:70px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:2px dashed rgba(22,18,46,.2)}
+.ci img{width:70px;height:70px;border:2px solid var(--ink);border-radius:12px;background:#fff;object-fit:contain;padding:4px}
+.ci h4{font-size:14.5px;font-weight:800;line-height:1.25}
+.ci .p{font-weight:800;margin-top:4px}
+.ci .qty{height:38px;border-radius:10px}.ci .qty button{width:32px;font-size:16px}.ci .qty span{min-width:22px;font-size:15px}
+.ups{margin:16px 0 8px;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:12px;display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;font-size:14px}
+.ups img{width:56px;height:56px;object-fit:contain}
+.ups small{display:block;font-weight:900;font-size:11px;text-transform:uppercase;color:var(--red);letter-spacing:.5px}
+.ups b{font-size:14px;line-height:1.2;display:block}
+.empty{text-align:center;padding:60px 10px;font-weight:700;color:var(--mute)}
+.empty div{font-size:56px}
+.df{padding:18px 22px;border-top:var(--b);background:#fff}
+.df:empty{display:none}
+.tl{display:flex;justify-content:space-between;font-weight:700;margin-bottom:6px}
+.tl.big{font-size:20px;font-weight:900;margin:10px 0 14px}
+
+.co{display:grid;grid-template-columns:1.35fr 1fr;gap:40px;padding:30px 0 20px;align-items:start}
+.co h1{font-size:clamp(36px,4vw,56px);margin:0 0 6px}
+.fs{background:#fff;border:var(--b);border-radius:20px;box-shadow:var(--sh);padding:24px;margin-top:22px}
+.fs h3{font-weight:900;text-transform:uppercase;font-size:14px;letter-spacing:1px;margin-bottom:14px;display:flex;gap:10px;align-items:center}
+.fs h3 i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:13px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.g3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
+.f{display:grid;gap:6px;font-weight:700;font-size:13px;margin-bottom:12px}
+.f input,.f textarea{height:50px;border:2px solid var(--ink);border-radius:12px;padding:0 14px;font:500 16px Inter;outline:none;background:#fff;transition:.15s;width:100%}
+.f textarea{height:80px;padding:12px 14px;resize:vertical}
+.f input:focus,.f textarea:focus{box-shadow:3px 3px 0 var(--blue);border-color:var(--blue)}
+.pays{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pays label{border:2px solid var(--ink);border-radius:12px;padding:14px 10px;text-align:center;font-weight:800;cursor:pointer;transition:.15s;background:#fff}
+.pays input{display:none}
+.pays label:has(input:checked){background:var(--yellow);box-shadow:3px 3px 0 var(--ink)}
+.sum{background:#fff;border:var(--b);border-radius:20px;box-shadow:10px 10px 0 var(--ink);padding:22px;position:sticky;top:100px}
+.sum .ci{grid-template-columns:60px 1fr auto}
+.sum .ci img{width:60px;height:60px}
+.err{color:var(--red);font-weight:800;margin-top:12px;min-height:20px}
+.secure{display:flex;gap:8px;justify-content:center;align-items:center;font-size:13px;font-weight:700;color:var(--mute);margin-top:12px;text-align:center}
+.done{text-align:center;padding:70px 0}
+.done .big{font-size:90px;animation:bump 1s}
+.done .oid{display:inline-block;margin:18px 0;padding:12px 22px;background:var(--yellow);border:var(--b);border-radius:14px;box-shadow:var(--sh-sm);font-family:"Archivo Black";font-size:22px;letter-spacing:2px}
+
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,140px);background:var(--ink);color:#fff;font-weight:800;padding:12px 14px 12px 20px;border-radius:14px;box-shadow:5px 5px 0 var(--yellow);z-index:120;transition:transform .4s cubic-bezier(.2,1.3,.3,1);display:flex;gap:14px;align-items:center;max-width:calc(100vw - 32px)}
+.toast span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toast.on{transform:translate(-50%,0)}
+.toast button{background:var(--yellow);color:var(--ink);border-radius:8px;padding:7px 10px;font-weight:900;font-size:12px;text-transform:uppercase;white-space:nowrap}
+#confetti{position:fixed;inset:0;z-index:130;pointer-events:none}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.card.rv.in{transform:perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry))}
+
+@media (max-width:980px){
+  .hero .wrap,.spot,.rip,.two,.pd,.co{grid-template-columns:1fr}
+  .hero .wrap{padding-top:36px}
+  .feat{margin-top:20px}
+  .trust .wrap{grid-template-columns:1fr 1fr}
+  .trust .wrap>div:nth-child(3){border-left:0}
+  .cats{grid-template-columns:1fr 1fr}
+  .menu{display:none}
+  .spot .r,.rip{padding:30px 22px}
+  .spot .l{min-height:340px}
+  .news,.sum{position:static}
+  .sticky{display:flex}
+  footer .cols{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .cats{grid-template-columns:1fr}
+  .cat{min-height:190px}
+  .trust .wrap>div{padding:16px 6px;font-size:13px;gap:8px}
+  .trust b{font-size:20px}
+  .g2,.g3,.pays,.perks{grid-template-columns:1fr}
+  .sticker.burst{width:86px;height:86px;font-size:12px;top:-18px;left:-10px}
+  .sticker.tag{right:-4px;top:30px}
+  .logo{font-size:20px}.cartBtn .lbl{display:none}
+  .stage{height:400px}
+  section.wrap{padding-top:64px}
+  .rip .btn{width:100%;margin-bottom:10px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="ann"><div class="t" id="ann"></div></div>
+<header>
+  <div class="wrap nav">
+    <a href="#/" class="logo"><span class="mk">⚡</span>HOLO VAULT</a>
+    <nav class="menu"><a href="#/" data-go="shop">Shop All</a><a href="#/" data-go="shop" data-cat="etb">Elite Trainer Boxes</a><a href="#/" data-go="shop" data-cat="bundle">Booster Bundles</a><a href="#/" data-go="shop" data-cat="jp">Japanese</a><a href="#/" data-go="faq">FAQ</a></nav>
+    <button class="cartBtn" id="cartBtn">🛒 <span class="lbl">Cart</span> <span class="n" id="cartN">0</span></button>
+  </div>
+</header>
+
+<div class="view on" id="v-home">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <span class="pill"><i></i> In stock &amp; ready to ship</span>
+        <h1>Rip into<br>the <span class="hl">hottest</span><br><span class="st">sets.</span></h1>
+        <p class="lead">Factory-sealed Pokémon TCG for collectors — Elite Trainer Boxes, Booster Bundles, premium collections and Japanese booster boxes. Picked for the pulls everyone's chasing.</p>
+        <div class="ctas"><a href="#/" class="btn red" data-go="shop">Shop now →</a><a href="#/" class="btn white" data-go="rip">🎴 Rip a pack</a></div>
+        <div class="trustMini"><span>✅ 100% authentic</span><span>🔒 Factory sealed</span><span id="shipMini"></span></div>
+      </div>
+      <div class="feat" id="heroFeat"></div>
+    </div>
+  </div>
+
+  <div class="trust"><div class="wrap">
+    <div><b>✅</b><span>Authentic<small>Official Pokémon TCG product</small></span></div>
+    <div><b>🔒</b><span>Factory sealed<small>Never opened, never searched</small></span></div>
+    <div><b>📦</b><span>Collector packing<small>Boxed to protect corners</small></span></div>
+    <div><b>🚚</b><span id="shipTrust"></span></div>
+  </div></div>
+
+  <section class="wrap" id="shop">
+    <div class="sh rv"><div><h2>Shop the <span class="u">drop</span></h2><p class="sub">Hover a card to see the foil. Tap to see what's inside.</p></div>
+      <div class="chips" id="chips">
+        <button class="chip on" data-c="all">All</button><button class="chip" data-c="etb">Elite Trainer Boxes</button><button class="chip" data-c="bundle">Booster Bundles</button><button class="chip" data-c="tins">Tins &amp; Collections</button><button class="chip" data-c="jp">Japanese 🇯🇵</button><button class="chip" data-c="acc">Under $15</button>
+      </div></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="wrap">
+    <div class="sh rv"><div><h2>Shop by <span class="u">category</span></h2></div></div>
+    <div class="cats" id="cats"></div>
+  </section>
+
+  <section class="wrap"><div class="spot rv" id="spot"></div></section>
+
+  <section class="wrap" id="rip">
+    <div class="rip rv">
+      <div>
+        <h2>Can't decide?<br>Rip a pack.</h2>
+        <p class="sub" style="font-size:18px;line-height:1.6;margin:16px 0 26px">Tear it open and see which box the Vault pulls for you. Every rip is a different pull.</p>
+        <button class="btn yellow" id="ripBtn">✂️ Rip it</button> <button class="btn white" id="ripAgain" style="display:none">↻ Rip another</button>
+      </div>
+      <div class="stage" id="stage">
+        <div class="pack" id="pack"><div class="h top"></div><div class="h bot"></div><div class="lbl">Holo<br>Vault<small>TAP TO RIP</small></div></div>
+        <div class="pull" id="pull"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="faq">
+    <div class="two">
+      <div>
+        <div class="sh rv"><div><h2>Good <span class="u">questions</span></h2></div></div>
+        <details open><summary>Are your products authentic?</summary><p>Yes. Every item is an official Pokémon TCG product, sold factory sealed — never opened, never weighed, never searched.</p></details>
+        <details><summary>Are the "random" items really random?</summary><p>Some products come in more than one version (for example the Mega Charizard tin: X ex or Y ex). The version is assigned at random and can't be selected — exactly like buying it at retail.</p></details>
+        <details><summary>How is my order packed?</summary><p>We pack sealed product the way collectors want it: boxed with padding so corners and shrink wrap arrive clean.</p></details>
+        <details><summary>How much is shipping?</summary><p id="faqShip"></p></details>
+        <details><summary>How do I pay?</summary><p>Place your order at checkout and choose your preferred payment method. You'll get your order number right away, followed by a confirmation email from our team.</p></details>
+      </div>
+      <div class="news rv">
+        <h3>Never miss<br>a drop.</h3>
+        <p>New sets, restocks and Japanese imports — straight to your inbox before they sell out.</p>
+        <form id="newsForm"><input type="email" required placeholder="you@email.com" name="email"><button class="btn ink">Join</button></form>
+        <div class="msg" id="newsMsg"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="v-product"><div class="wrap" id="pwrap"></div>
+  <section class="wrap" style="padding-top:40px"><div class="sh"><div><h2>You may <span class="u">also like</span></h2></div></div><div class="grid" id="also"></div></section>
+</div>
+<div class="sticky" id="sticky"></div>
+
+<div class="view" id="v-checkout"><div class="wrap" id="cowrap"></div></div>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><div class="logo"><span class="mk">⚡</span>HOLO VAULT</div><div>Sealed Pokémon TCG for collectors. Elite Trainer Boxes, Booster Bundles, premium collections and Japanese imports.</div></div>
+      <div><h4>Shop</h4><a href="#/" data-go="shop" data-cat="etb">Elite Trainer Boxes</a><a href="#/" data-go="shop" data-cat="bundle">Booster Bundles</a><a href="#/" data-go="shop" data-cat="tins">Tins &amp; Collections</a><a href="#/" data-go="shop" data-cat="jp">Japanese</a></div>
+      <div><h4>Help</h4><a href="#/" data-go="faq">FAQ</a><a href="#/" data-go="faq">Shipping</a><a href="#/checkout">Checkout</a></div>
+    </div>
+    <div class="legal">© <span id="yr"></span> HOLO VAULT. Pokémon and Pokémon character names are trademarks of Nintendo, Creatures Inc. and GAME FREAK inc. HOLO VAULT is an independent retailer and is not affiliated with or endorsed by them.</div>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer">
+  <div class="dh"><h3>Your cart</h3><button class="x" data-close>✕</button></div>
+  <div class="ship" id="shipBar"></div>
+  <div class="items" id="items"></div>
+  <div class="df" id="df"></div>
+</aside>
+<div class="toast" id="toast"></div>
+<canvas id="confetti"></canvas>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const money=n=>'$'+n.toFixed(2);
+const img=(p,i=0)=>`img/${p.asin}_${i}.jpg`;
+const CATN={etb:'Elite Trainer Boxes',bundle:'Booster Bundles',tins:'Tins & Collections',jp:'Japanese',acc:'Under $15'};
+let API='', P=[], S={freeShippingOver:99,shippingFee:7.99}, cart=[];
+try{cart=JSON.parse(localStorage.getItem('hv_cart')||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem('hv_cart',JSON.stringify(cart))}catch(e){}};
+const byA=a=>P.find(p=>p.asin===a);
+const sub=()=>cart.reduce((s,i)=>s+i.qty*(byA(i.asin)?.price||0),0);
+const shipFor=s=>(s>=S.freeShippingOver||s===0)?0:S.shippingFee;
+
+Promise.all([fetch('products.json',{cache:'no-store'}).then(r=>r.json()),fetch('settings.json',{cache:'no-store'}).then(r=>r.json()).catch(()=>S),fetch('api.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{API=j.api||''}).catch(()=>{})]).then(([p,s])=>{P=p;S=s;cart=cart.filter(i=>byA(i.asin));init();route()});
+
+function init(){
+  $('#yr').textContent=new Date().getFullYear();
+  const fs='$'+S.freeShippingOver;
+  const msgs=[`FREE SHIPPING ON ORDERS ${fs}+`,'100% AUTHENTIC • FACTORY SEALED','NEW: MEGA EVOLUTION — PHANTASMAL FLAMES','JAPANESE BOOSTER BOXES IN STOCK','PACKED TO PROTECT EVERY CORNER'];
+  $('#ann').innerHTML=[...msgs,...msgs,...msgs,...msgs].map(m=>`<span>★ ${m}</span>`).join('');
+  $('#shipMini').textContent=`🚚 Free shipping ${fs}+`;
+  $('#shipTrust').innerHTML=`Free shipping<small>On orders ${fs}+</small>`;
+  $('#faqShip').textContent=`Free on orders of ${fs} or more. Below that, a flat ${money(S.shippingFee)}.`;
+  const f=byA('B0F2BDXW4J')||P[0];
+  $('#heroFeat').innerHTML=`<div class="sticker burst">Best<br>seller</div>
+    <div class="featCard" data-open="${f.asin}" style="cursor:pointer"><div class="img"><img src="${img(f)}" alt="${f.name}"></div>
+    <div class="meta"><div><h3>${f.name}</h3><div class="set">${f.short}</div></div><div class="bigPrice">${money(f.price)}</div></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 4px 4px"><button class="btn white sm" data-add="${f.asin}">Add to cart</button><button class="btn red sm" data-buy="${f.asin}">Buy now</button></div></div>
+    <div class="sticker tag">9 packs inside</div>`;
+  $('#grid').innerHTML=P.map(cardHTML).join('');
+  $$('#grid .card').forEach(tilt);
+  $$('#chips .chip').forEach(ch=>ch.onclick=()=>filter(ch.dataset.c));
+  const cats=[['etb','Elite Trainer Boxes','#ff3b3b','B0DSLY7DZZ',1],['bundle','Booster Bundles','#ffcc00','B0FTF6TC43',0],['tins','Tins & Collections','#2f6bff','B0G5FWJ8NL',1],['jp','Japanese Imports','#19c37d','B0F9KJGGZ5',1]];
+  $('#cats').innerHTML=cats.map(([c,t,col,a,w])=>{const n=P.filter(p=>p.cat===c).length;return`<div class="cat rv" data-go="shop" data-cat="${c}" style="background:${col};color:${w?'#fff':'#16122e'}"><h3>${t}</h3><span>${n} item${n>1?'s':''} →</span><img src="${img(byA(a))}" alt=""></div>`}).join('');
+  const s=byA('B0G5FWJ8NL');
+  $('#spot').innerHTML=`<div class="l"><img src="${img(s)}" alt="${s.name}"></div><div class="r"><div class="kicker">🔥 Spotlight</div><h2>Mega<br>Charizard ex</h2><p>${s.desc}</p><ul>${s.inc.map(i=>`<li>${i}</li>`).join('')}</ul>
+    <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:8px"><span class="bigPrice" style="color:var(--yellow)">${money(s.price)}</span><button class="btn yellow" data-buy="${s.asin}">Buy now</button><button class="btn white" data-add="${s.asin}">Add to cart</button></div></div>`;
+  document.addEventListener('click',e=>{
+    const ad=e.target.closest('[data-add]'); if(ad){e.preventDefault();e.stopPropagation();addToCart(ad.dataset.add,1,ad);return}
+    const bu=e.target.closest('[data-buy]'); if(bu){e.preventDefault();e.stopPropagation();addToCart(bu.dataset.buy,1,null,true);closeAll();location.hash='#/checkout';return}
+    const op=e.target.closest('[data-open]'); if(op){location.hash='#/p/'+op.dataset.open;return}
+    const go=e.target.closest('[data-go]'); if(go){e.preventDefault();closeAll();goHome(go.dataset.go,go.dataset.cat);return}
+  });
+  $('#newsForm').onsubmit=async e=>{e.preventDefault();try{const r=await fetch(API+'/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:e.target.email.value})});const d=await r.json();$('#newsMsg').textContent=d.ok?"🎉 You're on the list!":'Please enter a valid email.';if(d.ok)e.target.reset()}catch(_){$('#newsMsg').textContent='Something went wrong — try again.'}};
+  renderCart(); observe();
+}
+const cardHTML=p=>`<article class="card rv" data-open="${p.asin}" data-cat="${p.cat}" style="--c:${p.color}">
+  <span class="badge">${p.badge}</span>
+  <div class="art"><img src="${img(p)}" alt="${p.name}" loading="lazy"><div class="foil"></div></div>
+  <div class="body"><div class="set">${p.set}</div><h3>${p.name}</h3><div class="short">${p.short}</div>
+  <div class="row"><span class="price">${money(p.price)}</span><button class="quick" data-add="${p.asin}">+ Add</button></div></div></article>`;
+function filter(c){$$('#chips .chip').forEach(x=>x.classList.toggle('on',x.dataset.c===c));$$('#grid .card').forEach(el=>el.classList.toggle('hide',c!=='all'&&el.dataset.cat!==c))}
+function goHome(id,cat){const away=location.hash.startsWith('#/p/')||location.hash==='#/checkout';if(away)location.hash='#/';setTimeout(()=>{if(cat)filter(cat);else if(id==='shop')filter('all');document.getElementById(id)?.scrollIntoView({behavior:'smooth'})},away?80:0)}
+function tilt(el){
+  el.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    el.style.setProperty('--ry',((x-.5)*14)+'deg');el.style.setProperty('--rx',((.5-y)*14)+'deg');el.style.setProperty('--mx',x*100+'%');el.style.setProperty('--my',y*100+'%');el.style.setProperty('--o',1)});
+  el.addEventListener('pointerleave',()=>{el.style.setProperty('--rx','0deg');el.style.setProperty('--ry','0deg');el.style.setProperty('--o',0)});
+}
+let io;function observe(){io=io||new IntersectionObserver(es=>es.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('in'),(i%4)*80);io.unobserve(e.target)}}),{threshold:.08});$$('.rv:not(.in)').forEach(el=>io.observe(el))}
+
+addEventListener('hashchange',route);
+function show(v){$$('.view').forEach(x=>x.classList.toggle('on',x.id===v));$('#sticky').classList.remove('on')}
+function route(){
+  const h=location.hash;
+  if(h.startsWith('#/p/')){const p=byA(h.slice(4));if(p){productPage(p);show('v-product');scrollTo(0,0);return}}
+  if(h==='#/checkout'){checkoutPage();show('v-checkout');scrollTo(0,0);return}
+  document.title='HOLO VAULT — Sealed Pokémon TCG for Collectors';show('v-home');
+}
+
+function productPage(p){
+  document.title=p.name+' — HOLO VAULT';
+  let q=1;
+  $('#pwrap').innerHTML=`<div class="crumb"><a href="#/">Home</a> / <a href="#/" data-go="shop" data-cat="${p.cat}">${CATN[p.cat]}</a> / ${p.name}</div>
+  <div class="pd" style="--c:${p.color}">
+    <div class="gal"><div class="main"><img id="mainImg" src="${img(p)}" alt="${p.name}"></div>
+      <div class="thumbs">${Array.from({length:p.imgs},(_,i)=>`<button class="${i?'':'on'}" data-i="${i}"><img src="${img(p,i)}" alt=""></button>`).join('')}</div></div>
+    <div class="info"><span class="badge" style="background:${p.color}">${p.badge}</span>
+      <h1>${p.name}</h1><div class="set">${p.set}</div>
+      <div class="pp"><span class="bigPrice">${money(p.price)}</span><span class="stock"><i></i> In stock</span></div>
+      <p class="d">${p.desc}</p>
+      <div class="box"><h4>What's inside</h4><ul>${p.inc.map(i=>`<li>${i}</li>`).join('')}</ul></div>
+      <div class="buy"><div class="qty"><button data-q="-1">−</button><span id="pq">1</span><button data-q="1">+</button></div>
+        <button class="btn white" id="pAdd">Add to cart</button>
+        <button class="btn red full" id="pBuy">Buy it now — <span id="pSum">${money(p.price)}</span></button></div>
+      <div class="perks"><div><b>✅</b>100% authentic</div><div><b>🔒</b>Factory sealed</div><div><b>🚚</b>Free shipping $${S.freeShippingOver}+</div></div>
+    </div></div>`;
+  $$('#pwrap .thumbs button').forEach(t=>t.onclick=()=>{$$('#pwrap .thumbs button').forEach(x=>x.classList.remove('on'));t.classList.add('on');$('#mainImg').src=img(p,+t.dataset.i)});
+  $$('#pwrap [data-q]').forEach(b=>b.onclick=()=>{q=Math.max(1,Math.min(20,q+ +b.dataset.q));$('#pq').textContent=q;$('#pSum').textContent=money(q*p.price)});
+  $('#pAdd').onclick=e=>addToCart(p.asin,q,e.currentTarget);
+  $('#pBuy').onclick=()=>{addToCart(p.asin,q,null,true);location.hash='#/checkout'};
+  $('#also').innerHTML=P.filter(x=>x.asin!==p.asin).sort((a,b)=>(b.cat===p.cat)-(a.cat===p.cat)).slice(0,4).map(cardHTML).join('');
+  $$('#also .card').forEach(tilt);observe();
+  const st=$('#sticky');st.innerHTML=`<img src="${img(p)}" style="width:48px;height:48px;object-fit:contain;border:2px solid var(--ink);border-radius:10px;background:#fff"><div style="flex:1;min-width:0"><div style="font-weight:900;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${p.name}</div><div class="price" style="font-size:18px">${money(p.price)}</div></div><button class="btn red sm" data-buy="${p.asin}">Buy now</button>`;
+  if(window._onS)removeEventListener('scroll',window._onS);
+  window._onS=()=>{if(!$('#v-product').classList.contains('on'))return;st.classList.toggle('on',$('#pBuy').getBoundingClientRect().bottom<0)};
+  addEventListener('scroll',window._onS,{passive:true});
+}
+
+function openCart(){$('#scrim').classList.add('on');$('#drawer').classList.add('on')}
+function closeAll(){$('#scrim').classList.remove('on');$('#drawer').classList.remove('on')}
+$('#cartBtn').onclick=openCart;$('#scrim').onclick=closeAll;$$('[data-close]').forEach(b=>b.onclick=closeAll);
+document.addEventListener('keydown',e=>e.key==='Escape'&&closeAll());
+function addToCart(a,q=1,btn,silent){
+  const it=cart.find(i=>i.asin===a);it?it.qty=Math.min(20,it.qty+q):cart.push({asin:a,qty:q});save();renderCart();
+  const b=$('#cartBtn');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump');
+  if(btn&&!btn._busy){btn._busy=1;const t=btn.innerHTML;btn.classList.add('done-btn');btn.innerHTML='✓ Added';setTimeout(()=>{btn.classList.remove('done-btn');btn.innerHTML=t;btn._busy=0},1300);pop(btn)}
+  if(!silent)toast(`✓ ${byA(a).name} added`);
+}
+function renderCart(){
+  const n=cart.reduce((s,i)=>s+i.qty,0),s=sub(),sh=shipFor(s),left=Math.max(0,S.freeShippingOver-s);
+  $('#cartN').textContent=n;
+  $('#shipBar').innerHTML=(left>0?`🚚 You're <b>${money(left)}</b> away from <b>FREE shipping</b>`:`🎉 You've unlocked <b>FREE shipping!</b>`)+`<div class="bar"><i style="width:${Math.min(100,s/S.freeShippingOver*100)}%"></i></div>`;
+  const up=P.filter(p=>!cart.find(i=>i.asin===p.asin)).sort((a,b)=>a.price-b.price)[0];
+  $('#items').innerHTML=n?cart.map(i=>{const p=byA(i.asin);return`<div class="ci"><img src="${img(p)}" alt=""><div><h4>${p.name}</h4><div class="p">${money(p.price*i.qty)}</div></div>
+    <div class="qty"><button data-ci="${p.asin}" data-d="-1">−</button><span>${i.qty}</span><button data-ci="${p.asin}" data-d="1">+</button></div></div>`}).join('')+(up?`<div class="ups"><img src="${img(up)}" alt=""><div><small>Add-on</small><b>${up.name}</b>${money(up.price)}</div><button class="btn yellow sm" data-add="${up.asin}">+ Add</button></div>`:'')
+    :`<div class="empty"><div>🎴</div>Your cart is empty.<br>Your next big pull is waiting.<br><br><button class="btn red sm" data-go="shop">Shop now</button></div>`;
+  $('#df').innerHTML=n?`<div class="tl"><span>Subtotal</span><span>${money(s)}</span></div><div class="tl"><span>Shipping</span><span>${sh?money(sh):'FREE'}</span></div><div class="tl big"><span>Total</span><span>${money(s+sh)}</span></div><a href="#/checkout" class="btn red full" onclick="closeAll()">Checkout →</a>`:'';
+  $$('[data-ci]').forEach(b=>b.onclick=()=>{const it=cart.find(x=>x.asin===b.dataset.ci);it.qty+= +b.dataset.d;if(it.qty<1)cart=cart.filter(x=>x!==it);save();renderCart();if($('#v-checkout').classList.contains('on'))checkoutPage()});
+}
+
+function checkoutPage(){
+  document.title='Checkout — HOLO VAULT';
+  if(!cart.length){$('#cowrap').innerHTML=`<div class="done"><div class="big">🛒</div><h2>Your cart is empty</h2><p class="sub">Let's find your next pull.</p><br><a href="#/" class="btn red" data-go="shop">Shop now</a></div>`;return}
+  const s=sub(),sh=shipFor(s);
+  $('#cowrap').innerHTML=`<div class="co"><div>
+    <div class="crumb" style="padding-top:0;margin-bottom:10px"><a href="#/">← Continue shopping</a></div>
+    <h1 class="disp">Checkout</h1><p class="sub">Almost there — it takes under a minute.</p>
+    <form id="coForm">
+      <div class="fs"><h3><i>1</i>Contact</h3><div class="g2"><label class="f">Full name *<input name="name" required autocomplete="name"></label><label class="f">Email *<input name="email" type="email" required autocomplete="email"></label></div>
+        <label class="f">Phone<input name="phone" type="tel" autocomplete="tel"></label></div>
+      <div class="fs"><h3><i>2</i>Shipping address</h3><label class="f">Street address *<input name="address" required autocomplete="street-address"></label>
+        <div class="g3"><label class="f">City *<input name="city" required autocomplete="address-level2"></label><label class="f">State<input name="state" autocomplete="address-level1"></label><label class="f">ZIP *<input name="zip" required autocomplete="postal-code"></label></div>
+        <label class="f">Country<input name="country" value="United States" autocomplete="country-name"></label>
+        <label class="f">Order notes<textarea name="notes" placeholder="Gift? Delivery instructions?"></textarea></label></div>
+      <div class="fs"><h3><i>3</i>Payment method</h3><div class="pays"><label><input type="radio" name="pay" value="card" checked>💳 Card</label><label><input type="radio" name="pay" value="paypal">🅿️ PayPal</label><label><input type="radio" name="pay" value="other">🏦 Other</label></div></div>
+      <button class="btn red full" style="margin-top:24px;height:64px;font-size:18px" id="coBtn">Place order — ${money(s+sh)}</button>
+      <div class="secure">🔒 Your details are used only to process this order.</div>
+      <div class="err" id="coErr"></div>
+    </form></div>
+    <aside class="sum"><h3 class="disp" style="font-size:22px;margin-bottom:6px">Order summary</h3>
+      ${cart.map(i=>{const p=byA(i.asin);return`<div class="ci"><img src="${img(p)}" alt=""><div><h4>${p.name}</h4><div class="p" style="color:var(--mute)">Qty ${i.qty}</div></div><b>${money(p.price*i.qty)}</b></div>`}).join('')}
+      <div style="padding-top:14px"><div class="tl"><span>Subtotal</span><span>${money(s)}</span></div><div class="tl"><span>Shipping</span><span>${sh?money(sh):'FREE'}</span></div>
+      ${sh?`<div style="font-size:13px;font-weight:700;color:var(--mute)">Add ${money(S.freeShippingOver-s)} more for free shipping.</div>`:''}
+      <div class="tl big"><span>Total</span><span>${money(s+sh)}</span></div></div>
+      <div class="perks" style="grid-template-columns:1fr 1fr 1fr;margin-top:6px"><div><b>✅</b>Authentic</div><div><b>🔒</b>Sealed</div><div><b>📦</b>Protected</div></div>
+    </aside></div>`;
+  $('#coForm').onsubmit=async e=>{e.preventDefault();const b=$('#coBtn');b.disabled=true;b.style.opacity=.6;$('#coErr').textContent='';
+    try{const r=await fetch(API+'/api/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({customer:Object.fromEntries(new FormData(e.target)),items:cart})});
+      const d=await r.json();if(!d.ok)throw 0;cart=[];save();renderCart();
+      $('#cowrap').innerHTML=`<div class="done"><div class="big">🎉</div><h2>Order <span class="u">placed!</span></h2><p class="sub">Thank you! We've received your order and will email you to confirm payment and shipping.</p><div class="oid">${d.id}</div><div class="sub" style="margin-top:0">Total: <b>${money(d.total)}</b></div><br><a href="#/" class="btn ink">Back to the shop</a></div>`;
+      scrollTo(0,0);confetti();
+    }catch(_){$('#coErr').textContent='Something went wrong — please check the required fields and try again.';b.disabled=false;b.style.opacity=1}};
+}
+
+let last=-1;
+function rip(){const pk=$('#pack'),pl=$('#pull');if(pk.classList.contains('torn'))return;
+  let i;do{i=Math.random()*P.length|0}while(i===last&&P.length>1);last=i;const p=P[i];
+  pl.innerHTML=`<div class="im" style="background:color-mix(in srgb,${p.color} 25%,#fff)"><img src="${img(p)}" alt=""></div><h4>${p.name}</h4><div class="row"><span class="price" style="font-size:22px">${money(p.price)}</span><button class="quick" style="--c:${p.color}" data-add="${p.asin}">+ Add</button></div>`;
+  pl.onclick=e=>{if(!e.target.closest('[data-add]'))location.hash='#/p/'+p.asin};
+  pk.classList.add('torn');pl.classList.add('show');burst($('#stage'),p.color);$('#ripBtn').style.display='none';$('#ripAgain').style.display='';}
+$('#pack').onclick=rip;$('#ripBtn').onclick=rip;
+$('#ripAgain').onclick=()=>{$('#pack').classList.remove('torn');$('#pull').classList.remove('show');setTimeout(rip,550)};
+
+function toast(t){const el=$('#toast');el.innerHTML=`<span>${t}</span><button onclick="openCart()">View cart</button>`;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),2600)}
+const COLS=['#ffcc00','#ff3b3b','#2f6bff','#8a4dff','#19c37d','#ff5fb8','#ff7a1a'];
+function pop(el){const r=el.getBoundingClientRect();for(let k=0;k<12;k++){const s=document.createElement('div');s.className='dot';Object.assign(s.style,{position:'fixed',left:r.left+r.width/2+'px',top:r.top+r.height/2+'px',background:COLS[k%7],zIndex:140});document.body.appendChild(s);
+  const a=Math.random()*6.28,d=40+Math.random()*50;s.animate([{transform:'translate(-50%,-50%)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) rotate(180deg) scale(.2)`,opacity:0}],{duration:650,easing:'cubic-bezier(.2,.8,.2,1)'}).onfinish=()=>s.remove()}}
+function burst(h,c){for(let k=0;k<36;k++){const s=document.createElement('div');s.className='dot';s.style.background=k%2?c:COLS[k%7];h.appendChild(s);const a=Math.random()*6.28,d=120+Math.random()*170;
+  s.animate([{transform:'translate(-50%,-50%)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) rotate(360deg) scale(.3)`,opacity:0}],{duration:900+Math.random()*500,easing:'cubic-bezier(.1,.8,.2,1)'}).onfinish=()=>s.remove()}}
+function confetti(){const cv=$('#confetti'),x=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;
+  const ps=Array.from({length:180},()=>({x:innerWidth/2,y:innerHeight/3,vx:(Math.random()-.5)*20,vy:Math.random()*-16-4,s:7+Math.random()*8,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:COLS[Math.random()*7|0]}));
+  let t=0;(function f(){x.clearRect(0,0,cv.width,cv.height);ps.forEach(p=>{p.vy+=.45;p.x+=p.vx;p.y+=p.vy;p.vx*=.99;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.strokeStyle='#16122e';x.lineWidth=1.5;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.strokeRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});if(++t<210)requestAnimationFrame(f);else x.clearRect(0,0,cv.width,cv.height)})()}
+</script>
+</body>
+</html>
